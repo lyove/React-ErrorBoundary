@@ -2,6 +2,8 @@
 
 A React error boundary component that replicates the Next.js error overlay style and interaction, providing a professional error handling experience for React applications.
 
+![Error Boundary Demo](https://raw.githubusercontent.com/lyove/err-components/main/ScreenShot.png)
+
 ## Features
 
 - **Visual Consistency**: Pixel-perfect replication of Next.js error overlay design
