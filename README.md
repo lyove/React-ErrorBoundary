@@ -1,3 +1,5 @@
+[中文](./README-zh-CN.md)
+
 # ErrorBoundary Component
 
 A React error boundary component that replicates the Next.js error overlay style and interaction, providing a professional error handling experience for React applications.
