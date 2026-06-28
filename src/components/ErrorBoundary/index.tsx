@@ -59,40 +59,6 @@ export function setGlobalShowOverlay(show: boolean) {
   stateChangeCallbacks.forEach(cb => cb());
 }
 
-class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  constructor(props: ErrorBoundaryProps) {
-    super(props);
-    this.state = {
-      errorId: 0,
-    };
-  }
-
-  static getDerivedStateFromError(): Partial<ErrorBoundaryState> {
-    // 返回一个新的 errorId 来触发重新渲染
-    return {
-      errorId: Date.now(),
-    };
-  }
-
-  componentDidCatch(error: Error, errorInfo: ReactErrorInfo) {
-    console.error('ErrorBoundary caught error:', error, errorInfo);
-    const parsedError = parseError(error);
-    addGlobalError(parsedError);
-  }
-
-  render() {
-    const { children } = this.props;
-    const { errorId } = this.state;
-    
-    // 使用 errorId 作为 key，捕获错误后重新挂载 children
-    return (
-      <React.Fragment key={errorId}>
-        {children}
-      </React.Fragment>
-    );
-  }
-}
-
 // 全局错误覆盖层组件
 export function GlobalErrorOverlay() {
   const [, forceUpdate] = React.useReducer((x) => x + 1, 0);
@@ -153,4 +119,35 @@ export function GlobalErrorOverlay() {
   );
 }
 
-export default ErrorBoundary;
+export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  constructor(props: ErrorBoundaryProps) {
+    super(props);
+    this.state = {
+      errorId: 0,
+    };
+  }
+
+  static getDerivedStateFromError(): Partial<ErrorBoundaryState> {
+    // 返回一个新的 errorId 来触发重新渲染
+    return {
+      errorId: Date.now(),
+    };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ReactErrorInfo) {
+    console.error('ErrorBoundary caught error:', error, errorInfo);
+    const parsedError = parseError(error);
+    addGlobalError(parsedError);
+  }
+
+  render() {
+    const { children } = this.props;
+    const { errorId } = this.state;
+
+    return (
+      <React.Fragment key={errorId}>
+        {children}
+      </React.Fragment>
+    );
+  }
+}
